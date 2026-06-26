@@ -4,7 +4,8 @@
   "description": "Tree-sitter grammar for the Blink IDL",
   "scripts": {
     "generate": "tree-sitter generate",
-    "test": "tree-sitter test",
+    "test": "tree-sitter generate && tree-sitter test",
+    "prepublishOnly": "npm test",
     "install": "node-gyp-build",
     "prebuildify": "prebuildify --napi --strip"
   },
