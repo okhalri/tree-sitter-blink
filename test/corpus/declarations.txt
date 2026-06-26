@@ -1,0 +1,332 @@
+================================================================================
+Type declaration – primitive
+================================================================================
+
+type UserId = u32
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    name: (identifier)
+    type: (primitive_type)))
+
+================================================================================
+Type declaration – optional primitive
+================================================================================
+
+type MaybeId = u16?
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    name: (identifier)
+    type: (optional_type
+      (primitive_type))))
+
+================================================================================
+Type declaration – array of primitives
+================================================================================
+
+type Floats = { f32 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    name: (identifier)
+    type: (array_type
+      (primitive_type))))
+
+================================================================================
+Type declaration – range constraint with parens
+================================================================================
+
+type BoundedInt = u8(0..255)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    name: (identifier)
+    type: (range_type
+      (primitive_type)
+      (range_constraint
+        (number)
+        (number)))))
+
+================================================================================
+Type declaration – range constraint with angle brackets
+================================================================================
+
+type SmallFloat = f32<0..100>
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    name: (identifier)
+    type: (range_type
+      (primitive_type)
+      (range_constraint
+        (number)
+        (number)))))
+
+================================================================================
+Type declaration – type reference
+================================================================================
+
+type Alias = SomeOtherType
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    name: (identifier)
+    type: (type_reference
+      (identifier))))
+
+================================================================================
+Option declaration – identifier value
+================================================================================
+
+option Casing = Pascal
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (option_declaration
+    key: (identifier)
+    value: (identifier)))
+
+================================================================================
+Option declaration – boolean value
+================================================================================
+
+option Typescript = true
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (option_declaration
+    key: (identifier)
+    value: (boolean)))
+
+================================================================================
+Option declaration – string value
+================================================================================
+
+option ServerOutput = "out/server.lua"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (option_declaration
+    key: (identifier)
+    value: (string)))
+
+================================================================================
+Event declaration
+================================================================================
+
+event PlayerJoined {
+  From: Client,
+  Type: Reliable,
+  Call: ManyAsync,
+  Data: u8,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (event_declaration
+    name: (identifier)
+    (field_pair key: (identifier) value: (type_reference (identifier)))
+    (field_pair key: (identifier) value: (type_reference (identifier)))
+    (field_pair key: (identifier) value: (type_reference (identifier)))
+    (field_pair key: (identifier) value: (primitive_type))))
+
+================================================================================
+Function declaration
+================================================================================
+
+function GetHealth {
+  Yield: Future,
+  Data: u8,
+  Return: u16,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (field_pair key: (identifier) value: (type_reference (identifier)))
+    (field_pair key: (identifier) value: (primitive_type))
+    (field_pair key: (identifier) value: (primitive_type))))
+
+================================================================================
+Enum declaration – simple
+================================================================================
+
+enum Color = { Red, Green, Blue }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum_declaration
+    name: (identifier)
+    (enum_variant name: (identifier))
+    (enum_variant name: (identifier))
+    (enum_variant name: (identifier))))
+
+================================================================================
+Enum declaration – tagged
+================================================================================
+
+enum Shape = "type" {
+  Circle { radius: f32 },
+  Square { side: f32 },
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum_declaration
+    name: (identifier)
+    tag: (string)
+    (enum_variant
+      name: (identifier)
+      (struct_field name: (identifier) type: (primitive_type)))
+    (enum_variant
+      name: (identifier)
+      (struct_field name: (identifier) type: (primitive_type)))))
+
+================================================================================
+Map declaration
+================================================================================
+
+map PlayerScores = { [string]: u32 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (map_declaration
+    name: (identifier)
+    key: (primitive_type)
+    value: (primitive_type)))
+
+================================================================================
+Set declaration
+================================================================================
+
+set ActivePlayers = { u16 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (set_declaration
+    name: (identifier)
+    type: (primitive_type)))
+
+================================================================================
+Struct declaration
+================================================================================
+
+struct Vector3 {
+  x: f32,
+  y: f32,
+  z: f32,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    name: (identifier)
+    (struct_field name: (identifier) type: (primitive_type))
+    (struct_field name: (identifier) type: (primitive_type))
+    (struct_field name: (identifier) type: (primitive_type))))
+
+================================================================================
+Struct field – optional type
+================================================================================
+
+struct Player {
+  name: string,
+  score: u32?,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    name: (identifier)
+    (struct_field name: (identifier) type: (primitive_type))
+    (struct_field name: (identifier) type: (optional_type (primitive_type)))))
+
+================================================================================
+Import declaration – with alias
+================================================================================
+
+import "shared/types.blink" as Shared
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    path: (string)
+    alias: (identifier)))
+
+================================================================================
+Import declaration – without alias
+================================================================================
+
+import "shared/types.blink"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    path: (string)))
+
+================================================================================
+Scope declaration
+================================================================================
+
+scope Combat {
+  event DealDamage {
+    From: Server,
+    Type: Reliable,
+    Call: ManyAsync,
+    Data: u8,
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (scope_declaration
+    name: (identifier)
+    (event_declaration
+      name: (identifier)
+      (field_pair key: (identifier) value: (type_reference (identifier)))
+      (field_pair key: (identifier) value: (type_reference (identifier)))
+      (field_pair key: (identifier) value: (type_reference (identifier)))
+      (field_pair key: (identifier) value: (primitive_type)))))
+
+================================================================================
+Line comment
+================================================================================
+
+-- This is a comment
+type Foo = u8
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (type_declaration
+    name: (identifier)
+    type: (primitive_type)))

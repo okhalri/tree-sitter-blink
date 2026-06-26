@@ -772,143 +772,101 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
   eof = lexer->eof(lexer);
   switch (state) {
     case 0:
-      if (eof) ADVANCE(6);
+      if (eof) ADVANCE(4);
       ADVANCE_MAP(
         '"', 1,
-        '(', 21,
-        ')', 23,
-        ',', 17,
+        '(', 14,
+        ')', 16,
+        ',', 10,
         '-', 2,
         '.', 3,
-        ':', 16,
-        '<', 24,
-        '=', 13,
-        '>', 25,
-        '?', 20,
-        '[', 18,
-        ']', 19,
-        '{', 14,
-        '}', 15,
+        ':', 9,
+        '<', 17,
+        '=', 6,
+        '>', 18,
+        '?', 13,
+        '[', 11,
+        ']', 12,
+        '{', 7,
+        '}', 8,
       );
       if (('\t' <= lookahead && lookahead <= '\r') ||
           lookahead == ' ') SKIP(0);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(27);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(20);
       if (('A' <= lookahead && lookahead <= 'Z') ||
           lookahead == '_' ||
-          ('a' <= lookahead && lookahead <= 'z')) ADVANCE(28);
+          ('a' <= lookahead && lookahead <= 'z')) ADVANCE(21);
       END_STATE();
     case 1:
-      if (lookahead == '"') ADVANCE(26);
+      if (lookahead == '"') ADVANCE(19);
       if (lookahead != 0) ADVANCE(1);
       END_STATE();
     case 2:
-      if (lookahead == '-') ADVANCE(9);
+      if (lookahead == '-') ADVANCE(5);
       END_STATE();
     case 3:
-      if (lookahead == '.') ADVANCE(22);
+      if (lookahead == '.') ADVANCE(15);
       END_STATE();
     case 4:
-      if (lookahead == ']') ADVANCE(5);
-      if (('\t' <= lookahead && lookahead <= '\r') ||
-          lookahead == ' ') ADVANCE(4);
-      END_STATE();
-    case 5:
-      if (lookahead == ']') ADVANCE(7);
-      END_STATE();
-    case 6:
       ACCEPT_TOKEN(ts_builtin_sym_end);
       END_STATE();
-    case 7:
-      ACCEPT_TOKEN(sym_comment);
-      END_STATE();
-    case 8:
-      ACCEPT_TOKEN(sym_comment);
-      if (lookahead == '[') ADVANCE(11);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(12);
-      END_STATE();
-    case 9:
-      ACCEPT_TOKEN(sym_comment);
-      if (lookahead == '[') ADVANCE(8);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(12);
-      END_STATE();
-    case 10:
-      ACCEPT_TOKEN(sym_comment);
-      if (lookahead == ']') ADVANCE(12);
-      if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(12);
-      END_STATE();
-    case 11:
-      ACCEPT_TOKEN(sym_comment);
-      if (lookahead == ']') ADVANCE(10);
-      if (lookahead == '\n' ||
-          lookahead == '\r') ADVANCE(4);
-      if (('\t' <= lookahead && lookahead <= '\f') ||
-          lookahead == ' ') ADVANCE(11);
-      if (lookahead != 0) ADVANCE(12);
-      END_STATE();
-    case 12:
+    case 5:
       ACCEPT_TOKEN(sym_comment);
       if (lookahead != 0 &&
-          lookahead != '\n' &&
-          lookahead != '\r') ADVANCE(12);
+          lookahead != '\n') ADVANCE(5);
       END_STATE();
-    case 13:
+    case 6:
       ACCEPT_TOKEN(anon_sym_EQ);
       END_STATE();
-    case 14:
+    case 7:
       ACCEPT_TOKEN(anon_sym_LBRACE);
       END_STATE();
-    case 15:
+    case 8:
       ACCEPT_TOKEN(anon_sym_RBRACE);
       END_STATE();
-    case 16:
+    case 9:
       ACCEPT_TOKEN(anon_sym_COLON);
       END_STATE();
-    case 17:
+    case 10:
       ACCEPT_TOKEN(anon_sym_COMMA);
       END_STATE();
-    case 18:
+    case 11:
       ACCEPT_TOKEN(anon_sym_LBRACK);
       END_STATE();
-    case 19:
+    case 12:
       ACCEPT_TOKEN(anon_sym_RBRACK);
       END_STATE();
-    case 20:
+    case 13:
       ACCEPT_TOKEN(anon_sym_QMARK);
       END_STATE();
-    case 21:
+    case 14:
       ACCEPT_TOKEN(anon_sym_LPAREN);
       END_STATE();
-    case 22:
+    case 15:
       ACCEPT_TOKEN(anon_sym_DOT_DOT);
       END_STATE();
-    case 23:
+    case 16:
       ACCEPT_TOKEN(anon_sym_RPAREN);
       END_STATE();
-    case 24:
+    case 17:
       ACCEPT_TOKEN(anon_sym_LT);
       END_STATE();
-    case 25:
+    case 18:
       ACCEPT_TOKEN(anon_sym_GT);
       END_STATE();
-    case 26:
+    case 19:
       ACCEPT_TOKEN(sym_string);
       END_STATE();
-    case 27:
+    case 20:
       ACCEPT_TOKEN(sym_number);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(27);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(20);
       END_STATE();
-    case 28:
+    case 21:
       ACCEPT_TOKEN(sym_identifier);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           lookahead == '_' ||
-          ('a' <= lookahead && lookahead <= 'z')) ADVANCE(28);
+          ('a' <= lookahead && lookahead <= 'z')) ADVANCE(21);
       END_STATE();
     default:
       return false;

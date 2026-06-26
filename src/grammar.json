@@ -12,15 +12,15 @@
     "comment": {
       "type": "TOKEN",
       "content": {
-        "type": "CHOICE",
+        "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "--\\[\\[[\\s\\S]*?\\]\\]"
+            "type": "STRING",
+            "value": "--"
           },
           {
             "type": "PATTERN",
-            "value": "--[^\\r\\n]*"
+            "value": ".*"
           }
         ]
       }

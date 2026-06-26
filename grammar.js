@@ -19,14 +19,7 @@ module.exports = grammar({
   rules: {
     source_file: ($) => repeat($._declaration),
 
-    // -- line comment  or  --[[ block comment ]]
-    comment: (_) =>
-      token(
-        choice(
-          /--\[\[[\s\S]*?\]\]/,
-          /--[^\r\n]*/,
-        ),
-      ),
+    comment: (_) => token(seq("--", /.*/)),
 
     _declaration: ($) =>
       choice(
